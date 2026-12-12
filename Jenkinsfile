@@ -53,8 +53,10 @@ pipeline {
     }
     stage('Test Deployment') {
       steps {
-        sh 'sleep 20'
-        sh 'curl -sf http://$(kubectl get node minikube -o jsonpath="{.status.addresses[0].address}"):30080/projet/all'
+        retry(12) {
+          sleep 10
+          sh 'curl -sf http://$(kubectl get node minikube -o jsonpath="{.status.addresses[0].address}"):30080/projet/all'
+        }
       }
     }
   }
