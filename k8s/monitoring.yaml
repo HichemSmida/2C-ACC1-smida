@@ -11,6 +11,8 @@ data:
       metrics_path: /actuator/prometheus
       static_configs:
       - targets: ['spring:8080']
+        labels:
+          application: backend
 ---
 apiVersion: apps/v1
 kind: Deployment
